@@ -48,16 +48,16 @@ jobs:
           aws-region: us-west-2
 
       - name: Terraform Init
-        run: terraform init -lock=false
+        run: terraform init
 
       - name: Terraform Validate
         run: terraform validate
 
       - name: Terraform Format Check
-        run: terraform fmt -check -recursive || true
+        run: terraform fmt -check -recursive
 
       - name: Terraform Plan
-        run: terraform plan -lock=false -var-file=environments/dev.tfvars -out=tfplan
+        run: terraform plan -var-file=environments/dev.tfvars -out=tfplan
 
       - name: Upload Plan Artifact
         uses: actions/upload-artifact@v4
@@ -96,32 +96,26 @@ jobs:
           aws-region: us-west-2
 
       - name: Download Plan Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/download-artifact@v4
         with:
           name: tfplan-${{ github.run_id }}
           path: terraform/
 
       - name: Terraform Init
-        run: terraform init -lock=false
+        run: terraform init
 
       - name: Terraform Apply
-        run: terraform apply -lock=false -auto-approve tfplan
+        run: terraform apply -auto-approve tfplan
 
       - name: Display Outputs
         run: terraform output
 
-      - name: Post Success Comment
+      - name: Post Success Notification
         if: success()
-        uses: actions/github-script@v6
-        with:
-          script: |
-            github.rest.repos.createDeployment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: context.ref,
-              environment: 'main',
-              description: 'Infrastructure deployed successfully'
-            });
+        run: |
+          echo "Infrastructure deployed successfully!"
+          echo "Run ID: ${{ github.run_id }}"
+          echo "Ref: ${{ github.ref }}"
 
   # Destroy stage - manual only
   destroy:
@@ -150,19 +144,13 @@ jobs:
           aws-region: us-west-2
 
       - name: Terraform Init
-        run: terraform init -lock=false
+        run: terraform init
 
       - name: Terraform Destroy
-        run: terraform destroy -lock=false -var-file=environments/dev.tfvars -auto-approve
+        run: terraform destroy -var-file=environments/dev.tfvars -auto-approve
 
-      - name: Post Destroy Comment
+      - name: Post Destroy Notification
         if: success()
-        uses: actions/github-script@v6
-        with:
-          script: |
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: 'Infrastructure destroyed successfully!'
-            });
+        run: |
+          echo "Infrastructure destroyed successfully!"
+          echo "Run ID: ${{ github.run_id }}"

@@ -27,8 +27,8 @@ resource "aws_iam_policy" "s3_read_policy" {
         "s3:ListBucket"
       ]
       Resource = [
-        "arn:aws:s3:::${var.s3_bucket_name}",
-        "arn:aws:s3:::${var.s3_bucket_name}/*"
+        module.s3.s3_bucket_arn,
+        "${module.s3.s3_bucket_arn}/*"
       ]
     }]
   })

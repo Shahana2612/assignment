@@ -25,7 +25,7 @@ resource "aws_security_group" "ec2_sg" {
   description = "EC2 SG allowing HTTP only from ALB"
   vpc_id      = var.vpc_id
 
-  dynamic ingress {
+  dynamic "ingress" {
     for_each = var.sg_ingress_rules
     content {
       from_port       = ingress.value.from_port

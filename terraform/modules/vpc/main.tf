@@ -4,9 +4,9 @@ resource "aws_vpc" "dev_assignment" {
   enable_dns_hostnames = true
 
   tags = {
-    Name = "dev-assignment-vpc"
+    Name    = "dev-assignment-vpc"
     Project = "dev-assignment"
-    User = "shahana"
+    User    = "shahana"
   }
 }
 

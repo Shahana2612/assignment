@@ -13,18 +13,18 @@ variable "vpc_cidr" {
 
 variable "tags" {
   description = "A map of tags to assign to the resources"
-  type = map(string)
-  default = {}
+  type        = map(string)
+  default     = {}
 }
 
 variable "subnet_cidr_block_public" {
   description = "CIDR blocks for the public subnets"
-  type = list(string)
+  type        = list(string)
 }
 
 variable "subnet_cider_block_private" {
   description = "CIDR blocks for the private subnets"
-  type = list(string)
+  type        = list(string)
 }
 
 
@@ -32,15 +32,15 @@ variable "subnet_cider_block_private" {
 
 variable "aws_ec2_security_group_name" {
   description = "Name of the EC2 security group"
-  type = string
+  type        = string
 }
 
 variable "sg_ingress_rules" {
   description = "List of ingress rules for the EC2 security group"
   type = list(object({
-    from_port   = number
-    to_port     = number
-    protocol    = string
+    from_port = number
+    to_port   = number
+    protocol  = string
   }))
   default = [
     {
@@ -53,12 +53,12 @@ variable "sg_ingress_rules" {
 
 variable "instance_type" {
   description = "Instance type value"
-  type = string
+  type        = string
 }
 
 variable "key_name" {
   description = "Key pair name for EC2 instance"
-  type = string
+  type        = string
 }
 
 
@@ -82,20 +82,20 @@ variable "ec2_iam_role_name" {
 
 variable "alb_name" {
   description = "Name of the ALB"
-  type = string
+  type        = string
 }
 
 variable "environment" {
   description = "Environment name"
-  type = string
+  type        = string
 }
 
 variable "target_group_name" {
   description = "Name of the ALB target group"
-  type = string
+  type        = string
 }
 
 variable "alb_sg_name" {
   description = "Name of the ALB security group"
-  type = string
+  type        = string
 }

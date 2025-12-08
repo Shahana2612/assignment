@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-latest
     if: |
       (github.event_name == 'workflow_dispatch' && github.event.inputs.terraform_action == 'apply') ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/dev')
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
     
     defaults:
       run:
@@ -164,5 +164,5 @@ jobs:
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: '✅ Infrastructure destroyed successfully!'
+              body: 'Infrastructure destroyed successfully!'
             });

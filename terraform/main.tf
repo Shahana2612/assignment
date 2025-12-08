@@ -33,7 +33,7 @@ module "s3_endpoint" {
   private_route_table_ids = module.vpc.private_route_table_ids
 }
 
-# Attach EC2 instance to ALB target group ##
+# Attach EC2 instance to ALB target group
 resource "aws_lb_target_group_attachment" "app_tg_attachment" {
   target_group_arn = module.alb.app_tg_arn
   target_id        = module.ec2.instance_id

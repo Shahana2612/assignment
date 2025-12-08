@@ -3,7 +3,7 @@ variable "ec2_iam_role_name" {
   type        = string
 }
 
-variable "s3_bucket_name" {
+variable "s3_bucket_arn" {
   description = "Name of the S3 bucket for IAM policy"
   type        = string
 }

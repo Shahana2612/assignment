@@ -42,7 +42,7 @@ resource "aws_lb_target_group" "app_tg" {
 
   health_check {
     interval            = 300
-    timeout             = 5   
+    timeout             = 5
     path                = "/"
     port                = "80"
     protocol            = "HTTP"

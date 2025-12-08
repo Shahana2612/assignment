@@ -13,7 +13,7 @@ alb_name          = "general-assignment-alb"
 alb_sg_name       = "general-alb-sg"
 target_group_name = "general-app-tg"
 
-environment       = "general"
+environment = "general"
 
 s3_bucket_name = "general-assignment-bucket01"
 

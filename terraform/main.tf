@@ -4,6 +4,7 @@ module "vpc" {
   tags                       = var.tags
   subnet_cidr_block_public   = var.subnet_cidr_block_public
   subnet_cider_block_private = var.subnet_cider_block_private
+  environment                = var.environment
 }
 
 module "alb" {
@@ -32,6 +33,7 @@ module "s3_endpoint" {
   source                  = "./modules/s3_endpoint"
   vpc_id                  = module.vpc.vpc_id
   private_route_table_ids = module.vpc.private_route_table_ids
+  environment             = var.environment
 }
 
 # Attach EC2 instance to ALB target group
@@ -45,11 +47,12 @@ resource "aws_lb_target_group_attachment" "app_tg_attachment" {
 module "s3" {
   source         = "./modules/s3"
   s3_bucket_name = var.s3_bucket_name
+  environment    = var.environment
 
 }
 
 module "iam" {
   source            = "./modules/iam"
   ec2_iam_role_name = var.ec2_iam_role_name
-  s3_bucket_name    = var.s3_bucket_name
+  s3_bucket_arn     = module.s3.s3_bucket_arn
 }

@@ -5,7 +5,7 @@ resource "aws_vpc" "dev_assignment" {
   enable_dns_hostnames = true
 
   tags = {
-    Name    = "${var.environment}-assignment-vpc"
+    Name = "${var.environment}-assignment-vpc"
   }
 }
 

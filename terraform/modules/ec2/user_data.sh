@@ -53,3 +53,4 @@ EOF
 # Enable and start Apache
 systemctl enable httpd
 systemctl start httpd
+    

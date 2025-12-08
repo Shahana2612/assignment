@@ -96,7 +96,7 @@ jobs:
           aws-region: us-west-2
 
       - name: Download Plan Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v3
         with:
           name: tfplan-${{ github.run_id }}
           path: terraform/
@@ -119,7 +119,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               ref: context.ref,
-              environment: 'dev',
+              environment: 'main',
               description: 'Infrastructure deployed successfully'
             });
 

@@ -19,10 +19,10 @@ Thumbs.db
 *.swo
 *~
 
-# Environment
-.env
-.env.local
-.env.*.local
+# # Environment
+# .env
+# .env.local
+# .env.*.local
 
 # Logs
 *.log

@@ -44,7 +44,7 @@ resource "aws_security_group" "ec2_sg" {
   }
 
   tags = {
-    Name = "ec2-sg"
+    Name = "ec2-sg-${var.environment}"
   }
 }
 
@@ -60,5 +60,7 @@ resource "aws_instance" "app" {
 
   user_data = file("${path.module}/user_data.sh")
 
-  tags = var.tags
+  tags = {
+    Name = "ec2-instance-${var.environment}"
+  }
 }

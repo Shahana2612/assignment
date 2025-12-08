@@ -62,7 +62,7 @@ assignment/
 │   ├── outputs.tf           # Root outputs
 │   ├── provider.tf          # AWS provider config
 │   ├── environments/
-│   │   └── dev.tfvars       # Dev environment values
+│   │   └── generic.tfvars       # generic environment values (can be replicated based on no.of environments)
 │   └── modules/
 │       ├── vpc/
 │       ├── alb/
@@ -130,7 +130,7 @@ Add AWS credentials as GitHub Secrets:
 
 ---
 
-## 🔐 Security Features
+## Security Features
 
 ✓ EC2 in private subnet (no direct internet access)
 ✓ Security groups restrict traffic:
@@ -142,7 +142,7 @@ Add AWS credentials as GitHub Secrets:
 
 ---
 
-## 💰 Cost Optimization
+## Cost Optimization
 
 ✓ Free tier eligible instance (t3.micro)
 ✓ Can be easily destroyed via workflow
@@ -151,7 +151,7 @@ Add AWS credentials as GitHub Secrets:
 
 ---
 
-## 📝 Files Modified/Created
+## Files Modified/Created
 
 ### Terraform Files
 - ✓ All modules created with proper structure
@@ -165,7 +165,7 @@ Add AWS credentials as GitHub Secrets:
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 1. **Modular Design** - Easy to maintain and extend
 2. **Environment-Specific Config** - Separate dev.tfvars for different environments
@@ -178,7 +178,7 @@ Add AWS credentials as GitHub Secrets:
 
 ---
 
-## 🔄 Workflow Execution Flow
+## Workflow Execution Flow
 
 ```
 Developer pushes to dev branch
@@ -197,7 +197,7 @@ Apply Job (if automatic or manual apply):
   - terraform apply -auto-approve
   - Display outputs
             ↓
-✅ Infrastructure Deployed!
+  Infrastructure Deployed!
 ```
 
 ---
@@ -213,7 +213,7 @@ See `.github/WORKFLOW_GUIDE.md` for detailed instructions on:
 
 ---
 
-## ✅ All Requirements Met
+## All Requirements Met
 
 - ✅ VPC with 2 private + 2 public subnets
 - ✅ Load Balancer with EC2 attachment

@@ -11,7 +11,7 @@ module "alb" {
   vpc_id            = module.vpc.vpc_id
   alb_name          = var.alb_name
   alb_sg_name       = var.alb_sg_name
-  environment       = lookup(var.tags, "Environment", "dev")
+  environment       = lookup(var.tags, "Environment", "general")
   target_group_name = var.target_group_name
   public_subnet_ids = module.vpc.public_subnets
 }
@@ -22,9 +22,10 @@ module "ec2" {
   private_subnet_ids          = module.vpc.private_subnets
   aws_ec2_security_group_name = var.aws_ec2_security_group_name
   alb_sg_id                   = module.alb.alb_sg_id
-  instance_type               = "t3.micro"
+  instance_type               = var.instance_type
   key_name                    = var.key_name
   iam_instance_profile        = module.iam.ec2_instance_profile_name
+  environment                 = var.environment
 }
 
 module "s3_endpoint" {

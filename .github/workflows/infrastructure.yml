@@ -14,7 +14,7 @@ on:
           - apply
           - destroy
   
-  # Automatic trigger on push to dev branch
+  # Automatic trigger on push to main branch
   push:
     branches:
       - main
@@ -57,7 +57,7 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Terraform Plan
-        run: terraform plan -var-file=environments/dev.tfvars -out=tfplan
+        run: terraform plan -var-file=environments/generic.tfvars -out=tfplan
 
       - name: Upload Plan Artifact
         uses: actions/upload-artifact@v4
@@ -147,7 +147,7 @@ jobs:
         run: terraform init
 
       - name: Terraform Destroy
-        run: terraform destroy -var-file=environments/dev.tfvars -auto-approve
+        run: terraform destroy -var-file=environments/generic.tfvars -auto-approve
 
       - name: Post Destroy Notification
         if: success()

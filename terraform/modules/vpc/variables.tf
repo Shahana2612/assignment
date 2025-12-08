@@ -18,3 +18,7 @@ variable "subnet_cider_block_private" {
   description = "CIDR blocks for the private subnets"
   type        = list(string)
 }
+
+variable "environment" {
+  type = string
+}

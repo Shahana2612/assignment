@@ -39,13 +39,13 @@ The workflow will run `terraform plan` followed by `terraform apply` to deploy i
 4. Change `terraform_action` to **`destroy`**
 5. Click **"Run workflow"**
 
-⚠️ **Warning**: This will destroy all infrastructure!
+**Warning**: This will destroy all infrastructure!
 
 ---
 
 ### **2. Automatic Trigger (On Code Push)**
 
-When you push changes to the **`dev`** branch (specifically changes in the `terraform/` folder):
+When you push changes to the **`main`** branch (specifically changes in the `terraform/` folder):
 
 1. Workflow automatically starts
 2. Runs `terraform plan` first
@@ -53,7 +53,7 @@ When you push changes to the **`dev`** branch (specifically changes in the `terr
 4. Infrastructure is deployed without manual intervention
 
 **Trigger conditions:**
-- Branch: `dev`
+- Branch: `main`
 - Modified paths: `terraform/**`
 
 ---
@@ -73,7 +73,7 @@ Manual Trigger or Push to dev
          ↓
   Display Outputs
          ↓
-  ✅ Complete
+     Complete
 ```
 
 ---
@@ -93,110 +93,9 @@ Add these as GitHub Secrets to your repository:
 
 The workflow uses:
 - **Region**: `us-west-2`
-- **Environment**: `dev`
+- **Environment**: `main`
 - **Terraform Version**: `1.5.0`
 
----
-
-## **Workflow Jobs**
-
-# GitHub Actions Workflows
-
-This repository uses GitHub Actions for automated Terraform deployments.
-
-## Workflow: Infrastructure Deployment
-
-### File: `.github/workflows/infrastructure.yml`
-
-This is a **shared workflow** that supports both **manual and automatic** triggers.
-
----
-
-## **How to Use**
-
-### **1. Manual Trigger (On-Demand)**
-
-#### Plan Only:
-1. Go to GitHub → **Actions** tab
-2. Select **"Deploy Infrastructure"** workflow
-3. Click **"Run workflow"**
-4. Leave `terraform_action` as **`plan`**
-5. Click **"Run workflow"**
-
-The workflow will run `terraform plan` and show what changes would be made.
-
-#### Apply Changes:
-1. Go to GitHub → **Actions** tab
-2. Select **"Deploy Infrastructure"** workflow
-3. Click **"Run workflow"**
-4. Change `terraform_action` to **`apply`**
-5. Click **"Run workflow"**
-
-The workflow will run `terraform plan` followed by `terraform apply` to deploy infrastructure.
-
-#### Destroy Infrastructure:
-1. Go to GitHub → **Actions** tab
-2. Select **"Deploy Infrastructure"** workflow
-3. Click **"Run workflow"**
-4. Change `terraform_action` to **`destroy`**
-5. Click **"Run workflow"**
-
-⚠️ **Warning**: This will destroy all infrastructure!
-
----
-
-### **2. Automatic Trigger (On Code Push)**
-
-When you push changes to the **`dev`** branch (specifically changes in the `terraform/` folder):
-
-1. Workflow automatically starts
-2. Runs `terraform plan` first
-3. If plan succeeds, automatically runs `terraform apply`
-4. Infrastructure is deployed without manual intervention
-
-**Trigger conditions:**
-- Branch: `dev`
-- Modified paths: `terraform/**`
-
----
-
-## **How the Workflow Works**
-
-```
-Manual Trigger or Push to dev
-         ↓
-   Terraform Plan
-         ↓
-  Upload Plan Artifact
-         ↓
-  Manual trigger with 'plan'? → Show results only
-         ↓
-  Manual trigger with 'apply'? OR Automatic push? → Terraform Apply
-         ↓
-  Display Outputs
-         ↓
-  ✅ Complete
-```
-
----
-
-## **Required Setup**
-
-### **1. AWS Credentials (Secrets)**
-
-Add these as GitHub Secrets to your repository:
-
-1. Go to Repository Settings → **Secrets and variables** → **Actions**
-2. Create these secrets:
-   - `AWS_ACCESS_KEY_ID` - Your AWS access key
-   - `AWS_SECRET_ACCESS_KEY` - Your AWS secret key
-
-### **2. Environment Variables**
-
-The workflow uses:
-- **Region**: `us-west-2`
-- **Environment**: `dev`
-- **Terraform Version**: `1.5.0`
 
 ---
 
@@ -212,7 +111,7 @@ The workflow uses:
 ### **Apply Job** (Conditional)
 - Runs if:
   - Manual trigger with `apply` action, OR
-  - Automatic push to `dev` branch
+  - Automatic push to `main` branch
 - Downloads plan artifact
 - Applies changes
 - Displays outputs
@@ -235,32 +134,18 @@ The workflow uses:
 
 ## **Best Practices**
 
-✅ **DO:**
+**DO:**
 - Review the plan before applying
 - Use manual trigger for important changes
 - Keep AWS credentials secure
 - Monitor workflow runs
 
-❌ **DON'T:**
+**DON'T:**
 - Commit AWS credentials to the repo
-- Use production credentials in dev environment
+- Use production credentials in main environment
 - Destroy infrastructure without backup
 - Modify workflows without testing
 
----
-
-## **Troubleshooting**
-
-### Workflow fails with "AWS credentials not found"
-- Verify `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` are set in Secrets
-
-### Plan shows no changes
-- This is normal if no Terraform files changed
-
-### Apply fails
-- Check the logs for error details
-- Verify AWS account has required permissions
-- Check S3 bucket naming (must be globally unique)
 
 ---
 
@@ -280,13 +165,12 @@ Total resources: ~31
 
 ## **Costs**
 
-⚠️ **This deployment may incur AWS charges:**
+**This deployment may incur AWS charges:**
 - ALB: ~$16/month
 - EC2 (t3.micro): ~$8/month
 - Data transfer: variable
 - Other services: minimal
 
-**Tip**: Use `destroy` action to remove resources when not needed!
 
 ## Setup (Detailed)
 
@@ -357,9 +241,130 @@ The workflow includes:
 
 ### Workflow Triggers Explained (Reference)
 
-Manual Trigger (workflow_dispatch) and Automatic Trigger (push to `dev`) are configured in the workflow file. Use manual runs to preview changes and automatic for CI/CD flows.
+```yaml
+on:
+  workflow_dispatch:
+    inputs:
+      terraform_action:
+        description: 'Terraform action'
+        required: true
+        default: 'plan'
+        type: choice
+        options:
+          - plan
+          - apply
+          - destroy
+```
+
+Allows you to run workflow on-demand from Actions tab with choice of action.
+Manual Trigger (workflow_dispatch) and Automatic Trigger (push to `main`) are configured in the workflow file. Use manual runs to preview changes and automatic for CI/CD flows.
+
+
+### **Automatic Trigger (push)**
+```yaml
+on:
+  push:
+    branches:
+      - dev
+    paths:
+      - 'terraform/**'
+```
+
+Automatically triggers when you push to `main` branch AND modify files in `terraform/` folder.
 
 ---
+
+--
+
+## Job Conditions
+
+### **Plan Job**
+- Always runs (both manual and automatic)
+- Generates plan and uploads artifact
+
+### **Apply Job**
+```yaml
+if: |
+  (github.event_name == 'workflow_dispatch' && github.event.inputs.terraform_action == 'apply') ||
+  (github.event_name == 'push' && github.ref == 'refs/heads/dev')
+```
+
+Runs if:
+- Manual trigger with `apply` action, OR
+- Automatic push to `dev` branch
+
+### **Destroy Job**
+```yaml
+if: github.event_name == 'workflow_dispatch' && github.event.inputs.terraform_action == 'destroy'
+```
+
+Runs only for manual trigger with `destroy` action.
+
+---
+
+## Monitoring Workflow Execution
+
+### View Logs:
+1. Go to **Actions** tab
+2. Click on workflow run
+3. Click on job name (plan/apply/destroy)
+4. View detailed logs
+
+### Download Artifacts:
+1. Click on workflow run
+2. Scroll down to **Artifacts**
+3. Download `tfplan-<run-id>`
+
+### View Workflow Status:
+- ✅ Green = Success
+- ❌ Red = Failed
+- ⏳ Yellow = Running
+
+---
+
+## Best Practices
+
+### DO:
+- Review plan before applying
+- Use manual 'plan' to check changes first
+- Test in dev environment before production
+- Keep AWS credentials secure
+- Monitor workflow runs
+- Use meaningful commit messages
+
+###  DON'T:
+- Commit AWS credentials to repo
+- Skip reviewing terraform plan
+- Destroy production without backup
+- Use weak AWS credentials
+- Ignore workflow failures
+- Manually modify infrastructure outside of Terraform
+
+---
+
+## Workflow File Location
+
+```
+.github/workflows/infrastructure.yml
+```
+
+This is the shared workflow that handles:
+✅ Manual deployment (plan/apply/destroy)
+✅ Automatic deployment (on push to dev)
+
+---
+
+## Next Steps
+
+1. ✅ Add AWS Credentials to GitHub Secrets
+2. ✅ Test Manual Plan workflow
+3. ✅ Test Manual Apply workflow
+4. ✅ Test Automatic workflow (push to dev)
+5. ✅ Monitor and verify deployments
+6. ✅ Run Destroy when done to save costs
+
+
+
 
 ### Monitoring & Artifacts
 
@@ -409,15 +414,7 @@ terraform plan -var-file=environments/dev.tfvars
 
 Remember to re-enable the backend block when ready to use remote state.
 
----
-
-### Troubleshooting (common reasons for `terraform init` failures)
-
-- **Access Denied**: Check GitHub Secrets and IAM permissions
-- **Backend not found**: Create the S3 bucket and DynamoDB table, or switch to local backend temporarily
-- **S3 bucket name collision**: Choose a globally unique bucket name
-
----
+--
 
 ### Next Steps
 

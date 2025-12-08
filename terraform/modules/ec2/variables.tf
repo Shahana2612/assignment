@@ -53,3 +53,8 @@ variable "iam_instance_profile" {
   description = "IAM instance profile name for EC2"
   type        = string
 }
+
+variable "environment" {
+  description = "Deployment environment (e.g., dev, prod)"
+  type        = string
+}

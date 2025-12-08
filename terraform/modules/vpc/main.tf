@@ -1,12 +1,11 @@
+## VPC Module
 resource "aws_vpc" "dev_assignment" {
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
   enable_dns_hostnames = true
 
   tags = {
-    Name    = "dev-assignment-vpc"
-    Project = "dev-assignment"
-    User    = "shahana"
+    Name    = "${var.environment}-assignment-vpc"
   }
 }
 
@@ -25,7 +24,7 @@ resource "aws_subnet" "public" {
   availability_zone       = data.aws_availability_zones.available.names[count.index]
 
   tags = {
-    Name = "public-${count.index}"
+    Name = "public-${count.index}-${var.environment}"
   }
 }
 
@@ -46,7 +45,7 @@ resource "aws_eip" "nat" {
   domain = "vpc"
 
   tags = {
-    Name = "nat-eip"
+    Name = "nat-eip-${var.environment}"
   }
 }
 
@@ -56,7 +55,7 @@ resource "aws_nat_gateway" "nat" {
   subnet_id     = aws_subnet.public[0].id
 
   tags = {
-    Name = "nat-gw"
+    Name = "nat-gw-${var.environment}"
   }
 }
 
@@ -65,7 +64,7 @@ resource "aws_route_table" "public" {
   vpc_id = aws_vpc.dev_assignment.id
 
   tags = {
-    Name = "public-rt"
+    Name = "public-rt-${var.environment}"
   }
 }
 
@@ -87,7 +86,7 @@ resource "aws_route_table" "private" {
   vpc_id = aws_vpc.dev_assignment.id
 
   tags = {
-    Name = "private-rt-${count.index}"
+    Name = "private-rt-${count.index}-${var.environment}"
   }
 }
 
